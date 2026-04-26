@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ZAYRA — Admin</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/zayra.css">
+
+<style>
+
+body{
+    margin:0;
+    font-family:'Inter', sans-serif;
+    background:#0a0a0a;
+    color:white;
+}
+
+/* ===== LAYOUT ===== */
+.admin{
+    display:flex;
+    height:100vh;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar{
+    width:220px;
+    background:#111;
+    padding:30px 20px;
+    display:flex;
+    flex-direction:column;
+}
+
+.logo{
+    font-size:18px;
+    letter-spacing:10px;
+    margin-bottom:40px;
+}
+
+.sidebar a{
+    text-decoration:none;
+    color:#aaa;
+    margin-bottom:20px;
+    font-size:13px;
+    letter-spacing:2px;
+    transition:0.3s;
+}
+
+.sidebar a:hover{
+    color:white;
+}
+
+/* ===== CONTENT ===== */
+.content{
+    flex:1;
+    padding:40px;
+}
+
+/* HEADER */
+.top{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:40px;
+}
+
+.top h2{
+    font-weight:300;
+    letter-spacing:3px;
+}
+
+/* CARDS */
+.cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.card{
+    background:#111;
+    padding:30px;
+    border-radius:10px;
+}
+
+.card h3{
+    font-size:14px;
+    color:#aaa;
+    margin-bottom:10px;
+}
+
+.card p{
+    font-size:26px;
+}
+
+/* BUTTONS */
+.actions{
+    margin-top:40px;
+    display:flex;
+    gap:15px;
+}
+
+.btn{
+    padding:14px 25px;
+    background:white;
+    color:black;
+    border:none;
+    cursor:pointer;
+    letter-spacing:2px;
+}
+
+.btn:hover{
+    background:#ddd;
+}
+
+/* MOBILE */
+@media(max-width:900px){
+    .cards{
+        grid-template-columns:1fr;
+    }
+
+    .sidebar{
+        display:none;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="admin">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+    <div class="logo">ZAYRA</div>
+
+    <a href="admin.html">DASHBOARD</a>
+    <a href="products.html">PRODUCTS</a>
+    <a href="orders.html">ORDERS</a>
+    <a href="customers.html">CUSTOMERS</a>
+
+    <a href="zayra.html">EXIT</a>
+
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+<div class="top">
+    <h2>DASHBOARD</h2>
+</div>
+
+<!-- CARDS -->
+<div class="cards">
+
+    <div class="card">
+        <h3>Total Products</h3>
+        <p id="totalProducts">0</p>
+    </div>
+
+    <div class="card">
+        <h3>Orders</h3>
+        <p>12</p>
+    </div>
+
+    <div class="card">
+        <h3>Customers</h3>
+        <p>5</p>
+    </div>
+
+</div>
+
+<!-- ACTIONS -->
+<div class="actions">
+    <button class="btn" onclick="goProducts()">Manage Products</button>
+    <button class="btn" onclick="goOrders()">View Orders</button>
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+/* PRODUCTS COUNT */
+let products = JSON.parse(localStorage.getItem("products")) || [];
+document.getElementById("totalProducts").innerText = products.length;
+
+/* NAV */
+function goProducts(){
+    window.location.href = "products.html";
+}
+
+function goOrders(){
+    window.location.href = "orders.html";
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ZAYRA</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/zayra.css">
+
+<style>
+
+/* ===== HERO ===== */
+.hero{
+    height:100vh;
+    display:flex;
+    position:relative;
+    overflow:hidden;
+}
+
+/* SPLIT */
+.panel{
+    width:50%;
+    position:relative;
+    overflow:hidden;
+    cursor:pointer;
+}
+
+/* VIDEO */
+.panel video{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transform:scale(1.08);
+    filter:brightness(0.45);
+    transition:1s ease;
+}
+
+/* HOVER EFFECT */
+.panel:hover video{
+    transform:scale(1.15);
+    filter:brightness(0.9);
+}
+
+/* DIM OTHER */
+.panel.dim video{
+    filter:brightness(0.2);
+}
+
+/* OVERLAY */
+.panel::after{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+}
+
+/* TEXT */
+.panel-text{
+    position:absolute;
+    bottom:80px;
+    left:50%;
+    transform:translateX(-50%);
+    color:white;
+    text-align:center;
+    opacity:0;
+    transition:0.6s;
+}
+
+.panel:hover .panel-text{
+    opacity:1;
+    transform:translate(-50%, -10px);
+}
+
+.panel-text h2{
+    font-size:26px;
+    font-weight:300;
+    letter-spacing:4px;
+}
+
+.panel-text a{
+    font-size:12px;
+    letter-spacing:3px;
+    color:white;
+    text-decoration:none;
+    border-bottom:1px solid white;
+}
+
+/* ===== BRAND ===== */
+.brand{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    font-size:78px;
+    letter-spacing:20px;
+    font-weight:300;
+    color:white;
+    z-index:5;
+    animation:fadeIn 2s ease forwards;
+}
+
+/* ANIMATION */
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translate(-50%,-60%);
+    }
+    to{
+        opacity:1;
+        transform:translate(-50%,-50%);
+    }
+}
+
+/* SCROLL */
+.scroll{
+    position:absolute;
+    bottom:30px;
+    left:50%;
+    transform:translateX(-50%);
+    color:white;
+    font-size:12px;
+    letter-spacing:4px;
+    opacity:0.7;
+    animation:fadeScroll 2s infinite;
+}
+
+@keyframes fadeScroll{
+    0%{opacity:0;}
+    50%{opacity:1;}
+    100%{opacity:0;}
+}
+
+/* ===== NEWS ===== */
+.news{
+    padding:120px 0;
+    background:#f7f5f2;
+}
+
+.form{
+    display:flex;
+    gap:15px;
+}
+
+.form input{
+    height:52px;
+    padding:0 20px;
+    border-radius:14px;
+    border:1px solid #ddd;
+}
+
+.form button{
+    height:52px;
+    padding:0 35px;
+    border-radius:30px;
+    background:black;
+    color:white;
+    border:none;
+}
+
+.security{
+    margin-top:60px;
+    display:flex;
+    gap:30px;
+    color:#666;
+    font-size:13px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<section class="hero">
+
+    <!-- LEFT -->
+    <div class="panel" id="left">
+        <video id="v1" autoplay muted loop playsinline>
+            <source src="assets/video/video1.mp4" type="video/mp4">
+        </video>
+
+        <div class="panel-text">
+            <h2>FASHION</h2>
+            <a href="shop.html">DISCOVER</a>
+        </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="panel" id="right">
+        <video id="v2" autoplay muted loop playsinline>
+            <source src="assets/video/video2.mp4" type="video/mp4">
+        </video>
+
+        <div class="panel-text">
+            <h2>BEAUTY</h2>
+            <a href="shop.html">EXPLORE</a>
+        </div>
+    </div>
+
+    <!-- BRAND -->
+    <div class="brand">ZAYRA</div>
+
+    <div class="scroll">DISCOVER ↓</div>
+
+</section>
+
+<script>
+
+/* HOVER CONTROL */
+let left = document.getElementById("left");
+let right = document.getElementById("right");
+
+let v1 = document.getElementById("v1");
+let v2 = document.getElementById("v2");
+
+/* LEFT */
+left.onmouseenter = () => {
+    v2.pause();
+    right.classList.add("dim");
+};
+
+left.onmouseleave = () => {
+    v2.play();
+    right.classList.remove("dim");
+};
+
+/* RIGHT */
+right.onmouseenter = () => {
+    v1.pause();
+    left.classList.add("dim");
+};
+
+right.onmouseleave = () => {
+    v1.play();
+    left.classList.remove("dim");
+};
+
+</script>
+
+</body>
+</html>

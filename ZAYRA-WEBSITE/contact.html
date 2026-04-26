@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ZAYRA — Contact</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+/* BASE */
+body{
+    margin:0;
+    font-family:'Inter', sans-serif;
+    background:#fff;
+    color:#111;
+}
+
+/* HEADER */
+.header{
+    padding:25px 40px;
+    border-bottom:1px solid #eee;
+    display:flex;
+    justify-content:space-between;
+}
+
+.logo{
+    letter-spacing:12px;
+}
+
+.header a{
+    text-decoration:none;
+    color:#555;
+    font-size:13px;
+}
+
+/* PAGE */
+.page{
+    max-width:1000px;
+    margin:auto;
+    padding:80px 20px;
+}
+
+/* TITLE */
+h1{
+    font-weight:400;
+    margin-bottom:50px;
+}
+
+/* GRID */
+.grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+}
+
+/* INFO */
+.info p{
+    color:#555;
+    margin-bottom:20px;
+    line-height:1.6;
+}
+
+/* FORM */
+.input{
+    margin-bottom:15px;
+}
+
+.input input,
+.input textarea{
+    width:100%;
+    padding:14px;
+    border:1px solid #ddd;
+    border-radius:6px;
+    font-size:14px;
+}
+
+textarea{
+    height:120px;
+}
+
+/* BUTTON */
+button{
+    padding:14px 25px;
+    border:none;
+    background:#111;
+    color:#fff;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+button:hover{
+    opacity:0.85;
+}
+
+/* FOOTER */
+.footer{
+    margin-top:80px;
+    padding:40px;
+    text-align:center;
+    border-top:1px solid #eee;
+    font-size:13px;
+    color:#777;
+}
+
+/* MOBILE */
+@media(max-width:800px){
+    .grid{
+        grid-template-columns:1fr;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <div class="logo">ZAYRA</div>
+    <a href="zayra.html">HOME</a>
+</div>
+
+<!-- PAGE -->
+<div class="page">
+
+<h1>Contact</h1>
+
+<div class="grid">
+
+<!-- INFO -->
+<div class="info">
+
+<p>
+For inquiries, support, or collaborations, feel free to reach out.  
+Our team will respond as soon as possible.
+</p>
+
+<p>
+<strong>Email:</strong><br>
+zayra.store.n1@gmail.com
+</p>
+
+<p>
+<strong>Location:</strong><br>
+ZAYRA LLC — Wyoming, USA
+</p>
+
+</div>
+
+<!-- FORM -->
+<div>
+
+<div class="input">
+<input placeholder="Full Name">
+</div>
+
+<div class="input">
+<input placeholder="Email">
+</div>
+
+<div class="input">
+<textarea placeholder="Message"></textarea>
+</div>
+
+<button onclick="alert('Message sent')">Send Message</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+ZAYRA LLC — WYOMING <br>
+© 2026 ZAYRA
+</div>
+
+</body>
+</html>

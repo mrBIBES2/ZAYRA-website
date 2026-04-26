@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ZAYRA — Analytics</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    margin:0;
+    font-family:'Inter', sans-serif;
+    background:#0b0b0b;
+    color:white;
+}
+
+/* HEADER */
+.header{
+    height:70px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 40px;
+    border-bottom:1px solid #1a1a1a;
+}
+
+.logo{
+    letter-spacing:10px;
+}
+
+.header a{
+    color:#aaa;
+    text-decoration:none;
+    font-size:13px;
+}
+
+/* PAGE */
+.page{
+    padding:40px;
+}
+
+/* CARDS */
+.cards{
+    display:flex;
+    gap:20px;
+    margin-bottom:30px;
+}
+
+.card{
+    background:#111;
+    padding:20px;
+    border-radius:10px;
+    flex:1;
+}
+
+.card h2{
+    margin:0;
+    font-size:22px;
+}
+
+.card span{
+    color:#888;
+    font-size:13px;
+}
+
+/* GRID */
+.grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+/* BOX */
+.box{
+    background:#111;
+    padding:20px;
+    border-radius:10px;
+}
+
+.box h3{
+    margin-bottom:15px;
+}
+
+/* LIST */
+.item{
+    padding:10px 0;
+    border-bottom:1px solid #1a1a1a;
+    font-size:13px;
+}
+
+/* EMPTY */
+.empty{
+    color:#777;
+}
+
+/* CHART */
+.chart{
+    display:flex;
+    gap:5px;
+    align-items:flex-end;
+    height:150px;
+}
+
+.bar{
+    flex:1;
+    background:white;
+    opacity:0.8;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <div class="logo">ZAYRA</div>
+    <a href="admin.html">Dashboard</a>
+</div>
+
+<div class="page">
+
+<!-- CARDS -->
+<div class="cards">
+
+<div class="card">
+<h2 id="revenue">$0</h2>
+<span>Total Revenue</span>
+</div>
+
+<div class="card">
+<h2 id="orders">0</h2>
+<span>Total Orders</span>
+</div>
+
+<div class="card">
+<h2 id="avg">$0</h2>
+<span>Average Order</span>
+</div>
+
+</div>
+
+<div class="grid">
+
+<!-- CHART -->
+<div class="box">
+<h3>Revenue Chart</h3>
+<div class="chart" id="chart"></div>
+</div>
+
+<!-- LATEST -->
+<div class="box">
+<h3>Latest Orders</h3>
+<div id="latest"></div>
+</div>
+
+<!-- TOP CUSTOMERS -->
+<div class="box">
+<h3>Top Customers</h3>
+<div id="customers"></div>
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+/* GET ORDERS */
+let orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+/* EMPTY CASE */
+if(orders.length === 0){
+    document.getElementById("latest").innerHTML = `<div class="empty">No data</div>`;
+    document.getElementById("customers").innerHTML = `<div class="empty">No data</div>`;
+}
+
+/* CALCULATIONS */
+let revenue = 0;
+
+orders.forEach(o => {
+    revenue += o.total;
+});
+
+let avg = orders.length ? Math.round(revenue / orders.length) : 0;
+
+/* UPDATE UI */
+document.getElementById("revenue").innerText = "$" + revenue;
+document.getElementById("orders").innerText = orders.length;
+document.getElementById("avg").innerText = "$" + avg;
+
+/* LATEST ORDERS */
+let latest = document.getElementById("latest");
+
+orders.slice(-5).reverse().forEach(o => {
+    let div = document.createElement("div");
+    div.className = "item";
+    div.innerText = `${o.id} — $${o.total}`;
+    latest.appendChild(div);
+});
+
+/* TOP CUSTOMERS */
+let map = {};
+
+orders.forEach(o => {
+    if(!map[o.customer]){
+        map[o.customer] = 0;
+    }
+    map[o.customer] += o.total;
+});
+
+let top = Object.entries(map).sort((a,b)=>b[1]-a[1]).slice(0,5);
+
+let customers = document.getElementById("customers");
+
+top.forEach(c => {
+    let div = document.createElement("div");
+    div.className = "item";
+    div.innerText = `${c[0]} — $${c[1]}`;
+    customers.appendChild(div);
+});
+
+/* SIMPLE CHART */
+let chart = document.getElementById("chart");
+
+orders.slice(-7).forEach(o => {
+
+    let bar = document.createElement("div");
+    bar.className = "bar";
+
+    bar.style.height = (o.total / 5) + "px";
+
+    chart.appendChild(bar);
+});
+
+</script>
+
+</body>
+</html>

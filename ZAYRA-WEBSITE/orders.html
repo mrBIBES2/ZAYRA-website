@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ZAYRA — Orders</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    margin:0;
+    font-family:'Inter', sans-serif;
+    background:#0b0b0b;
+    color:white;
+}
+
+/* HEADER */
+.header{
+    height:70px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 40px;
+    border-bottom:1px solid #1a1a1a;
+}
+
+.logo{
+    letter-spacing:10px;
+}
+
+.header a{
+    color:#aaa;
+    text-decoration:none;
+    font-size:13px;
+}
+
+/* PAGE */
+.page{
+    padding:40px;
+}
+
+/* TOP BAR */
+.top{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:20px;
+}
+
+.search input{
+    padding:10px;
+    background:#111;
+    border:none;
+    color:white;
+    border-radius:5px;
+    width:220px;
+}
+
+/* TABLE */
+.table{
+    background:#111;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.head{
+    display:grid;
+    grid-template-columns:150px 1fr 120px 120px 120px;
+    padding:15px;
+    color:#888;
+    font-size:12px;
+    border-bottom:1px solid #222;
+}
+
+.row{
+    display:grid;
+    grid-template-columns:150px 1fr 120px 120px 120px;
+    padding:15px;
+    border-bottom:1px solid #1a1a1a;
+    align-items:center;
+}
+
+.row:hover{
+    background:#151515;
+}
+
+/* STATUS */
+.status{
+    padding:5px 12px;
+    border-radius:20px;
+    font-size:11px;
+    text-align:center;
+}
+
+.pending{background:#664d03;}
+.paid{background:#0f5132;}
+.shipped{background:#084298;}
+
+/* BUTTON */
+.btn{
+    padding:6px 10px;
+    border:none;
+    background:white;
+    color:black;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+/* EMPTY */
+.empty{
+    text-align:center;
+    padding:100px;
+    color:#777;
+}
+
+.empty h2{
+    font-weight:300;
+    letter-spacing:3px;
+    color:white;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <div class="logo">ZAYRA</div>
+    <a href="admin.html">Dashboard</a>
+</div>
+
+<div class="page">
+
+<div class="top">
+<div class="search">
+<input placeholder="Search order..." id="search">
+</div>
+</div>
+
+<div class="table">
+
+<div class="head">
+<div>Order ID</div>
+<div>Customer</div>
+<div>Total</div>
+<div>Status</div>
+<div>Action</div>
+</div>
+
+<div id="list"></div>
+
+</div>
+
+</div>
+
+<script>
+
+/* LOAD ORDERS */
+let orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+let list = document.getElementById("list");
+
+/* RENDER */
+function render(data = orders){
+
+    list.innerHTML = "";
+
+    if(data.length === 0){
+        list.innerHTML = `
+            <div class="empty">
+                <h2>No Orders Yet</h2>
+                <p>Orders will appear after checkout</p>
+            </div>
+        `;
+        return;
+    }
+
+    data.forEach(o => {
+
+        let row = document.createElement("div");
+        row.className = "row";
+
+        row.innerHTML = `
+            <div>${o.id}</div>
+            <div>${o.customer}</div>
+            <div>$${o.total}</div>
+
+            <div>
+                <div class="status ${o.status}">
+                    ${o.status}
+                </div>
+            </div>
+
+            <div>
+                <button class="btn" onclick="viewOrder('${o.id}')">
+                    View
+                </button>
+            </div>
+        `;
+
+        list.appendChild(row);
+    });
+}
+
+/* VIEW */
+function viewOrder(id){
+    window.location.href = "order-details.html?id=" + id;
+}
+
+/* SEARCH */
+document.getElementById("search").oninput = function(){
+
+    let val = this.value.toLowerCase();
+
+    let filtered = orders.filter(o =>
+        o.id.toLowerCase().includes(val) ||
+        o.customer.toLowerCase().includes(val)
+    );
+
+    render(filtered);
+};
+
+render();
+
+</script>
+
+</body>
+</html>s

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ZAYRA — FAQ</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+/* BASE */
+body{
+    margin:0;
+    font-family:'Inter', sans-serif;
+    background:#fff;
+    color:#111;
+}
+
+/* HEADER */
+.header{
+    padding:25px 40px;
+    border-bottom:1px solid #eee;
+    display:flex;
+    justify-content:space-between;
+}
+
+.logo{
+    letter-spacing:12px;
+}
+
+.header a{
+    text-decoration:none;
+    color:#555;
+    font-size:13px;
+}
+
+/* PAGE */
+.page{
+    max-width:800px;
+    margin:auto;
+    padding:80px 20px;
+}
+
+/* TITLE */
+h1{
+    margin-bottom:50px;
+    font-weight:400;
+}
+
+/* ITEM */
+.faq-item{
+    border-bottom:1px solid #eee;
+    padding:20px 0;
+    cursor:pointer;
+}
+
+/* QUESTION */
+.question{
+    display:flex;
+    justify-content:space-between;
+    font-size:16px;
+}
+
+/* ANSWER */
+.answer{
+    max-height:0;
+    overflow:hidden;
+    transition:0.3s;
+    color:#555;
+    font-size:14px;
+}
+
+/* ACTIVE */
+.faq-item.active .answer{
+    max-height:200px;
+    margin-top:10px;
+}
+
+/* FOOTER */
+.footer{
+    margin-top:80px;
+    padding:40px;
+    text-align:center;
+    border-top:1px solid #eee;
+    font-size:13px;
+    color:#777;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <div class="logo">ZAYRA</div>
+    <a href="zayra.html">HOME</a>
+</div>
+
+<!-- PAGE -->
+<div class="page">
+
+<h1>Frequently Asked Questions</h1>
+
+<div class="faq-item" onclick="toggle(this)">
+<div class="question">
+<span>How long does shipping take?</span>
+<span>+</span>
+</div>
+<div class="answer">
+Shipping typically takes 5–10 business days depending on your location.
+</div>
+</div>
+
+<div class="faq-item" onclick="toggle(this)">
+<div class="question">
+<span>Can I return a product?</span>
+<span>+</span>
+</div>
+<div class="answer">
+Yes, returns are accepted within 14 days after receiving your order.
+</div>
+</div>
+
+<div class="faq-item" onclick="toggle(this)">
+<div class="question">
+<span>How can I track my order?</span>
+<span>+</span>
+</div>
+<div class="answer">
+Once your order is shipped, you will receive a tracking link via email.
+</div>
+</div>
+
+<div class="faq-item" onclick="toggle(this)">
+<div class="question">
+<span>Do you ship internationally?</span>
+<span>+</span>
+</div>
+<div class="answer">
+Yes, ZAYRA ships worldwide to most countries.
+</div>
+</div>
+
+<div class="faq-item" onclick="toggle(this)">
+<div class="question">
+<span>What payment methods do you accept?</span>
+<span>+</span>
+</div>
+<div class="answer">
+We accept major credit cards and secure online payment methods.
+</div>
+</div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+ZAYRA LLC — WYOMING <br>
+© 2026 ZAYRA
+</div>
+
+<script>
+
+function toggle(el){
+    el.classList.toggle("active");
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ZAYRA</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/zayra.css">
+
+<style>
+
+/* ===== HERO ===== */
+.hero{
+    height:100vh;
+    display:flex;
+    position:relative;
+    overflow:hidden;
+}
+
+/* SPLIT */
+.panel{
+    width:50%;
+    position:relative;
+    overflow:hidden;
+    cursor:pointer;
+}
+
+/* VIDEO */
+.panel video{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transform:scale(1.1);
+    filter:brightness(0.4);
+    transition:0.8s;
+}
+
+/* HOVER */
+.panel:hover video{
+    transform:scale(1.15);
+    filter:brightness(0.9);
+}
+
+/* DIM */
+.panel.dim video{
+    filter:brightness(0.2);
+}
+
+/* OVERLAY */
+.panel::after{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:linear-gradient(to top, rgba(0,0,0,0.5), transparent);
+}
+
+/* TEXT */
+.panel-text{
+    position:absolute;
+    bottom:80px;
+    left:50%;
+    transform:translateX(-50%);
+    color:white;
+    text-align:center;
+    z-index:2;
+}
+
+.panel-text h2{
+    font-size:24px;
+    font-weight:300;
+    letter-spacing:3px;
+}
+
+.panel-text a{
+    font-size:12px;
+    letter-spacing:2px;
+    color:white;
+    text-decoration:none;
+    border-bottom:1px solid white;
+}
+
+/* ===== BRAND ===== */
+.brand{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    font-size:72px;
+    letter-spacing:18px;
+    font-weight:300;
+    color:white;
+    z-index:5;
+    animation:fadeIn 1.5s ease forwards;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translate(-50%,-60%);
+    }
+    to{
+        opacity:1;
+        transform:translate(-50%,-50%);
+    }
+}
+
+/* ===== SCROLL ===== */
+.scroll{
+    position:absolute;
+    bottom:30px;
+    left:50%;
+    transform:translateX(-50%);
+    color:white;
+    font-size:12px;
+    letter-spacing:3px;
+    opacity:0.7;
+    cursor:pointer;
+}
+
+/* ===== NEWS ===== */
+.news{
+    padding:120px 0;
+    background:#f7f5f2;
+}
+
+.news h2{
+    margin-bottom:30px;
+}
+
+/* 🔥 FIXED FORM */
+.form{
+    display:flex;
+    gap:15px;
+    max-width:600px;
+}
+
+/* INPUT FIX */
+.form input{
+    height:52px;
+    padding:0 20px;
+    border-radius:14px;
+    border:1px solid #ddd;
+    font-size:14px;
+}
+
+/* 🔥 BUTTON FIX (المهم) */
+.form button{
+    height:52px;
+    padding:0 35px;
+    border-radius:30px;
+    background:black;
+    color:white;
+    border:none;
+    cursor:pointer;
+    letter-spacing:2px;
+    font-size:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:0.3s;
+}
+
+.form button:hover{
+    background:#333;
+}
+
+/* ===== SECURITY ===== */
+.security{
+    margin-top:60px;
+    display:flex;
+    gap:30px;
+    flex-wrap:wrap;
+    color:#666;
+    font-size:13px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<section class="hero">
+
+    <div class="panel" id="left">
+        <video id="v1" muted loop playsinline>
+            <source src="assets/video/video1.mp4" type="video/mp4">
+        </video>
+
+        <div class="panel-text">
+            <h2>FASHION & ACCESSORIES</h2>
+            <a href="shop.html">DISCOVER</a>
+        </div>
+    </div>
+
+    <div class="panel" id="right">
+        <video id="v2" muted loop playsinline>
+            <source src="assets/video/video2.mp4" type="video/mp4">
+        </video>
+
+        <div class="panel-text">
+            <h2>FRAGRANCE & BEAUTY</h2>
+            <a href="shop.html">EXPLORE</a>
+        </div>
+    </div>
+
+    <div class="brand">ZAYRA</div>
+
+    <div class="scroll" onclick="scrollDown()">
+        DISCOVER ↓
+    </div>
+
+</section>
+
+<!-- NEWS -->
+<section class="news">
+<div class="container">
+
+<h2>Inspire me with the latest ZAYRA news</h2>
+
+<div class="form">
+    <input type="email" placeholder="* E-mail">
+    <button>CONFIRM</button>
+</div>
+
+<div class="security">
+    <span>Secure checkout</span>
+    <span>Privacy protected</span>
+    <span>Order tracking</span>
+    <span>Customer support</span>
+</div>
+
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+<div class="container">
+
+<div class="footer-grid">
+
+    <div>
+        <h3>ZAYRA</h3>
+        <a href="about.html">About</a>
+        <a href="shop.html">Shop</a>
+        <a href="contact.html">Contact</a>
+    </div>
+
+    <div>
+        <h3>Services</h3>
+        <a href="shipping-policy.html">Shipping</a>
+        <a href="return-policy.html">Returns</a>
+        <a href="faq.html">FAQ</a>
+    </div>
+
+    <div>
+        <h3>Legal</h3>
+        <a href="terms-service.html">Terms</a>
+        <a href="privacy-policy.html">Privacy</a>
+        <a href="cookies-policy.html">Cookies</a>
+    </div>
+
+    <div>
+        <h3>Account</h3>
+        <a href="signin.html">Sign In</a>
+        <a href="signup.html">Create Account</a>
+        <a href="account.html">My Account</a>
+    </div>
+
+</div>
+
+<div class="footer-bottom">
+    <div class="logo-bottom">ZAYRA</div>
+    <div>ZAYRA LLC — WYOMING</div>
+    <div>© 2026 ZAYRA</div>
+</div>
+
+</div>
+</footer>
+
+<script>
+
+let left = document.getElementById("left");
+let right = document.getElementById("right");
+
+let v1 = document.getElementById("v1");
+let v2 = document.getElementById("v2");
+
+left.onmouseenter = () => {
+    v1.play();
+    v2.pause();
+    right.classList.add("dim");
+};
+
+left.onmouseleave = () => {
+    v1.pause();
+    right.classList.remove("dim");
+};
+
+right.onmouseenter = () => {
+    v2.play();
+    v1.pause();
+    left.classList.add("dim");
+};
+
+right.onmouseleave = () => {
+    v2.pause();
+    left.classList.remove("dim");
+};
+
+function scrollDown(){
+    window.scrollTo({
+        top: window.innerHeight,
+        behavior: "smooth"
+    });
+}
+
+</script>
+
+</body>
+</html>

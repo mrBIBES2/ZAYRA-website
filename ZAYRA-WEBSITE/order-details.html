@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ZAYRA — Order Details</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    margin:0;
+    font-family:'Inter', sans-serif;
+    background:#0b0b0b;
+    color:white;
+}
+
+/* HEADER */
+.header{
+    height:70px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 40px;
+    border-bottom:1px solid #1a1a1a;
+}
+
+.logo{
+    letter-spacing:10px;
+}
+
+.header a{
+    color:#aaa;
+    text-decoration:none;
+    font-size:13px;
+}
+
+/* PAGE */
+.page{
+    padding:40px;
+    max-width:900px;
+    margin:auto;
+}
+
+/* BOX */
+.box{
+    background:#111;
+    padding:20px;
+    border-radius:10px;
+    margin-bottom:20px;
+}
+
+/* TITLE */
+.title{
+    font-size:18px;
+    margin-bottom:15px;
+}
+
+/* ROW */
+.row{
+    display:flex;
+    justify-content:space-between;
+    padding:8px 0;
+    border-bottom:1px solid #1a1a1a;
+}
+
+/* PRODUCTS */
+.product{
+    display:flex;
+    justify-content:space-between;
+    padding:10px 0;
+    border-bottom:1px solid #1a1a1a;
+}
+
+/* STATUS */
+.status{
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:12px;
+    cursor:pointer;
+}
+
+.pending{background:#664d03;}
+.paid{background:#0f5132;}
+.shipped{background:#084298;}
+
+/* BUTTON */
+.btn{
+    margin-top:15px;
+    padding:10px;
+    background:white;
+    color:black;
+    border:none;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+/* EMPTY */
+.empty{
+    color:#777;
+    text-align:center;
+    padding:60px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <div class="logo">ZAYRA</div>
+    <a href="orders.html">← Back</a>
+</div>
+
+<div class="page">
+
+<div id="content"></div>
+
+</div>
+
+<script>
+
+/* GET ID */
+let params = new URLSearchParams(window.location.search);
+let id = params.get("id");
+
+/* GET ORDERS */
+let orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+/* FIND ORDER */
+let order = orders.find(o => o.id === id);
+
+let content = document.getElementById("content");
+
+if(!order){
+    content.innerHTML = `<div class="empty">Order not found</div>`;
+}else{
+
+    content.innerHTML = `
+    
+    <div class="box">
+        <div class="title">Order Info</div>
+
+        <div class="row"><span>ID</span><span>${order.id}</span></div>
+        <div class="row"><span>Date</span><span>${order.date}</span></div>
+        <div class="row"><span>Total</span><span>$${order.total}</span></div>
+
+        <div class="row">
+            <span>Status</span>
+            <span class="status ${order.status}" onclick="changeStatus()">
+                ${order.status}
+            </span>
+        </div>
+    </div>
+
+    <div class="box">
+        <div class="title">Customer</div>
+
+        <div class="row"><span>Name</span><span>${order.customer}</span></div>
+        <div class="row"><span>Phone</span><span>${order.phone || "-"}</span></div>
+    </div>
+
+    <div class="box">
+        <div class="title">Products</div>
+
+        ${order.items.map(p => `
+            <div class="product">
+                <span>${p.name}</span>
+                <span>x${p.qty}</span>
+                <span>$${p.price}</span>
+            </div>
+        `).join("")}
+    </div>
+
+    `;
+}
+
+/* CHANGE STATUS */
+function changeStatus(){
+
+    if(order.status === "pending") order.status = "paid";
+    else if(order.status === "paid") order.status = "shipped";
+    else order.status = "pending";
+
+    localStorage.setItem("orders", JSON.stringify(orders));
+    location.reload();
+}
+
+</script>
+
+</body>
+</html>

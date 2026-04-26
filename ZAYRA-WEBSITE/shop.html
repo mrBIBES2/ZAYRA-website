@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ZAYRA Shop</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/zayra.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Inter', sans-serif;
+    background:#fff;
+    color:#111;
+}
+
+/* HEADER */
+.shop-header{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:76px;
+    background:rgba(255,255,255,0.92);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid #eee;
+    z-index:999;
+}
+
+.shop-header-inner{
+    height:100%;
+    width:92%;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    letter-spacing:12px;
+    font-weight:300;
+    font-size:20px;
+}
+
+.nav{
+    display:flex;
+    gap:30px;
+}
+
+.nav a{
+    text-decoration:none;
+    color:#111;
+    font-size:12px;
+    letter-spacing:2px;
+    opacity:.75;
+    transition:.3s;
+}
+
+.nav a:hover{
+    opacity:1;
+}
+
+/* HERO */
+.shop-hero{
+    height:70vh;
+    background:#070707;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding-top:76px;
+}
+
+.shop-hero h1{
+    font-size:72px;
+    letter-spacing:18px;
+    font-weight:300;
+    margin-bottom:18px;
+}
+
+.shop-hero p{
+    color:#bbb;
+    letter-spacing:3px;
+    font-size:13px;
+}
+
+/* MAIN */
+.shop-main{
+    padding:90px 6%;
+}
+
+/* TOP BAR */
+.shop-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:30px;
+    margin-bottom:55px;
+    flex-wrap:wrap;
+}
+
+.shop-title h2{
+    font-size:30px;
+    font-weight:300;
+    letter-spacing:4px;
+}
+
+.shop-title p{
+    margin-top:10px;
+    color:#777;
+    font-size:13px;
+}
+
+/* CONTROLS */
+.controls{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+}
+
+.controls input,
+.controls select{
+    height:46px;
+    min-width:220px;
+    border:1px solid #ddd;
+    border-radius:30px;
+    padding:0 18px;
+    background:white;
+    outline:none;
+    font-size:13px;
+}
+
+.controls input:focus,
+.controls select:focus{
+    border-color:#111;
+}
+
+/* GRID */
+.products-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:46px;
+}
+
+/* CARD */
+.product-card{
+    cursor:pointer;
+    position:relative;
+    background:white;
+}
+
+.image-wrap{
+    height:390px;
+    background:#f6f5f2;
+    overflow:hidden;
+    position:relative;
+}
+
+.image-wrap img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.7s ease;
+}
+
+.product-card:hover img{
+    transform:scale(1.06);
+}
+
+.quick{
+    position:absolute;
+    left:50%;
+    bottom:22px;
+    transform:translateX(-50%) translateY(10px);
+    opacity:0;
+    transition:.35s;
+    background:white;
+    color:#111;
+    border:none;
+    border-radius:30px;
+    padding:13px 28px;
+    letter-spacing:2px;
+    font-size:11px;
+    cursor:pointer;
+}
+
+.product-card:hover .quick{
+    opacity:1;
+    transform:translateX(-50%) translateY(0);
+}
+
+.product-info{
+    padding:20px 2px 0;
+    display:flex;
+    justify-content:space-between;
+    gap:20px;
+    align-items:flex-start;
+}
+
+.product-info h3{
+    font-size:14px;
+    font-weight:400;
+    letter-spacing:1px;
+    line-height:1.5;
+}
+
+.price{
+    font-size:14px;
+    white-space:nowrap;
+}
+
+.sku{
+    margin-top:6px;
+    color:#999;
+    font-size:11px;
+    letter-spacing:1.5px;
+}
+
+/* EMPTY */
+.empty{
+    padding:110px 0;
+    text-align:center;
+    color:#777;
+}
+
+.empty h3{
+    font-weight:300;
+    letter-spacing:3px;
+    margin-bottom:12px;
+}
+
+/* FOOTER MINI */
+.shop-footer{
+    padding:70px 6%;
+    background:#0a0a0a;
+    color:white;
+    margin-top:80px;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:30px;
+}
+
+.shop-footer .footer-logo{
+    letter-spacing:12px;
+    font-weight:300;
+    font-size:28px;
+}
+
+.shop-footer a{
+    color:#aaa;
+    text-decoration:none;
+    margin-left:20px;
+    font-size:12px;
+    letter-spacing:1.5px;
+}
+
+.shop-footer a:hover{
+    color:white;
+}
+
+@media(max-width:800px){
+    .shop-hero h1{
+        font-size:42px;
+        letter-spacing:10px;
+    }
+
+    .nav{
+        display:none;
+    }
+
+    .image-wrap{
+        height:320px;
+    }
+
+    .controls input,
+    .controls select{
+        width:100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="shop-header">
+    <div class="shop-header-inner">
+        <div class="logo">ZAYRA</div>
+
+        <nav class="nav">
+            <a href="zayra.html">HOME</a>
+            <a href="shop.html">SHOP</a>
+            <a href="about.html">ABOUT</a>
+            <a href="contact.html">CONTACT</a>
+        </nav>
+
+        <nav class="nav">
+            <a href="signin.html">SIGN IN</a>
+            <a href="cart.html">CART</a>
+        </nav>
+    </div>
+</header>
+
+<section class="shop-hero">
+    <div>
+        <h1>ZAYRA</h1>
+        <p>CURATED LUXURY COLLECTIONS</p>
+    </div>
+</section>
+
+<main class="shop-main">
+
+    <div class="shop-top">
+        <div class="shop-title">
+            <h2>COLLECTION</h2>
+            <p>Explore selected pieces from ZAYRA.</p>
+        </div>
+
+        <div class="controls">
+            <input type="text" id="searchInput" placeholder="Search products">
+            <select id="sortSelect">
+                <option value="default">Sort by</option>
+                <option value="low">Price low to high</option>
+                <option value="high">Price high to low</option>
+                <option value="az">Name A-Z</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="products-grid" id="productsGrid"></div>
+
+</main>
+
+<footer class="shop-footer">
+    <div>
+        <div class="footer-logo">ZAYRA</div>
+        <p style="color:#999; margin-top:12px; font-size:12px;">ZAYRA LLC — WYOMING</p>
+    </div>
+
+    <div>
+        <a href="privacy-policy.html">PRIVACY</a>
+        <a href="terms-service.html">TERMS</a>
+        <a href="return-policy.html">RETURNS</a>
+    </div>
+</footer>
+
+<script>
+let products = JSON.parse(localStorage.getItem("products")) || [];
+let grid = document.getElementById("productsGrid");
+let searchInput = document.getElementById("searchInput");
+let sortSelect = document.getElementById("sortSelect");
+
+function getActiveProducts(){
+    return products.filter(p => p.status === "active");
+}
+
+function renderProducts(list){
+    grid.innerHTML = "";
+
+    if(list.length === 0){
+        grid.innerHTML = `
+            <div class="empty">
+                <h3>NO PRODUCTS AVAILABLE</h3>
+                <p>Products marked as Active will appear here.</p>
+            </div>
+        `;
+        return;
+    }
+
+    list.forEach(product => {
+        let card = document.createElement("div");
+        card.className = "product-card";
+
+        card.innerHTML = `
+            <div class="image-wrap">
+                <img src="${product.image || ''}" alt="${product.name || 'ZAYRA Product'}">
+                <button class="quick">VIEW</button>
+            </div>
+
+            <div class="product-info">
+                <div>
+                    <h3>${product.name || "Unnamed Product"}</h3>
+                    <div class="sku">${product.sku || "ZAYRA"}</div>
+                </div>
+                <div class="price">$${product.price || 0}</div>
+            </div>
+        `;
+
+        card.onclick = () => {
+            localStorage.setItem("selectedProduct", JSON.stringify(product));
+            window.location.href = "product.html";
+        };
+
+        grid.appendChild(card);
+    });
+}
+
+function applyFilters(){
+    let list = getActiveProducts();
+
+    let searchValue = searchInput.value.toLowerCase().trim();
+
+    if(searchValue){
+        list = list.filter(p =>
+            (p.name || "").toLowerCase().includes(searchValue) ||
+            (p.sku || "").toLowerCase().includes(searchValue)
+        );
+    }
+
+    if(sortSelect.value === "low"){
+        list.sort((a,b) => Number(a.price || 0) - Number(b.price || 0));
+    }
+
+    if(sortSelect.value === "high"){
+        list.sort((a,b) => Number(b.price || 0) - Number(a.price || 0));
+    }
+
+    if(sortSelect.value === "az"){
+        list.sort((a,b) => (a.name || "").localeCompare(b.name || ""));
+    }
+
+    renderProducts(list);
+}
+
+searchInput.addEventListener("input", applyFilters);
+sortSelect.addEventListener("change", applyFilters);
+
+renderProducts(getActiveProducts());
+</script>
+
+</body>
+</html>

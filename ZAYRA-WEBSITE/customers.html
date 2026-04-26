@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ZAYRA — Customers</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    margin:0;
+    font-family:'Inter', sans-serif;
+    background:#0b0b0b;
+    color:white;
+}
+
+/* HEADER */
+.header{
+    height:70px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 40px;
+    border-bottom:1px solid #1a1a1a;
+}
+
+.logo{
+    letter-spacing:10px;
+}
+
+.header a{
+    color:#aaa;
+    text-decoration:none;
+    font-size:13px;
+}
+
+/* PAGE */
+.page{
+    padding:40px;
+}
+
+/* TOP BAR */
+.top{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:20px;
+}
+
+/* SEARCH */
+.search input{
+    padding:10px;
+    background:#111;
+    border:none;
+    color:white;
+    border-radius:5px;
+}
+
+/* STATS */
+.stats{
+    display:flex;
+    gap:15px;
+}
+
+.card{
+    background:#111;
+    padding:15px;
+    border-radius:8px;
+    min-width:140px;
+}
+
+.card h3{
+    margin:0;
+    font-size:18px;
+}
+
+.card span{
+    color:#888;
+    font-size:12px;
+}
+
+/* TABLE */
+.table{
+    background:#111;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.head{
+    display:grid;
+    grid-template-columns:1fr 1fr 150px 150px;
+    padding:15px;
+    color:#888;
+    border-bottom:1px solid #222;
+    font-size:12px;
+}
+
+.row{
+    display:grid;
+    grid-template-columns:1fr 1fr 150px 150px;
+    padding:15px;
+    border-bottom:1px solid #1a1a1a;
+    align-items:center;
+}
+
+.row:hover{
+    background:#151515;
+}
+
+/* EMPTY */
+.empty{
+    text-align:center;
+    padding:80px;
+    color:#777;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <div class="logo">ZAYRA</div>
+    <a href="admin.html">Dashboard</a>
+</div>
+
+<div class="page">
+
+<div class="top">
+
+<div class="search">
+<input placeholder="Search customer..." id="search">
+</div>
+
+<div class="stats">
+<div class="card">
+<h3 id="totalCustomers">0</h3>
+<span>Customers</span>
+</div>
+
+<div class="card">
+<h3 id="totalOrders">0</h3>
+<span>Orders</span>
+</div>
+</div>
+
+</div>
+
+<div class="table">
+
+<div class="head">
+<div>Name</div>
+<div>Phone</div>
+<div>Orders</div>
+<div>Total Spent</div>
+</div>
+
+<div id="list"></div>
+
+</div>
+
+</div>
+
+<script>
+
+/* GET ORDERS */
+let orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+/* BUILD CUSTOMERS */
+let customers = {};
+
+orders.forEach(o => {
+
+    if(!customers[o.customer]){
+        customers[o.customer] = {
+            name: o.customer,
+            phone: o.phone || "-",
+            orders: 0,
+            total: 0
+        };
+    }
+
+    customers[o.customer].orders++;
+    customers[o.customer].total += o.total;
+
+});
+
+let data = Object.values(customers);
+
+/* STATS */
+document.getElementById("totalCustomers").innerText = data.length;
+document.getElementById("totalOrders").innerText = orders.length;
+
+/* RENDER */
+let list = document.getElementById("list");
+
+function render(arr){
+
+    list.innerHTML = "";
+
+    if(arr.length === 0){
+        list.innerHTML = `<div class="empty">No customers yet</div>`;
+        return;
+    }
+
+    arr.forEach(c => {
+
+        let row = document.createElement("div");
+        row.className = "row";
+
+        row.innerHTML = `
+            <div>${c.name}</div>
+            <div>${c.phone}</div>
+            <div>${c.orders}</div>
+            <div>$${c.total}</div>
+        `;
+
+        list.appendChild(row);
+    });
+}
+
+render(data);
+
+/* SEARCH */
+document.getElementById("search").oninput = function(){
+
+    let val = this.value.toLowerCase();
+
+    let filtered = data.filter(c =>
+        c.name.toLowerCase().includes(val)
+    );
+
+    render(filtered);
+};
+
+</script>
+
+</body>
+</html>
